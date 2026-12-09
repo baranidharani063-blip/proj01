@@ -1,4 +1,5 @@
-...
+const vendorProfile = data?.data?.vendor || null;
+
 useEffect(() => {
   if (!vendorProfile) return;
 
@@ -20,21 +21,17 @@ useEffect(() => {
       businessDetails?.BusinessName ||
       vendorProfile?.businessName ||
       "",
-
     ownerName: basicDetails?.name || vendorProfile?.name || "",
     email: basicDetails?.email || vendorProfile?.email || "",
     mobile: formattedMobile,
-
     tagline:
       businessDetails?.businessTagline ||
       businessDetails?.tagline ||
       "",
-
     description:
       businessDetails?.description ||
       businessDetails?.businessDescription ||
       "",
-
     address: vendorProfile?.address || "",
     latitude: vendorProfile?.latitude || "",
     longitude: vendorProfile?.longitude || "",
@@ -44,10 +41,8 @@ useEffect(() => {
     landmark: vendorProfile?.landmark || "",
   });
 
-  // Explicitly update the controlled PhoneInput field
   setValue("mobile", formattedMobile, {
     shouldValidate: false,
     shouldDirty: false,
   });
-
 }, [vendorProfile, reset, setValue]);
