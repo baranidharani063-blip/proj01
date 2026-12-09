@@ -1,1 +1,53 @@
 ...
+useEffect(() => {
+  if (!vendorProfile) return;
+
+  const basicDetails = vendorProfile?.basicDetails || {};
+  const businessDetails = vendorProfile?.businessDetails || {};
+
+  const mobileValue =
+    vendorProfile?.mobile ??
+    basicDetails?.mobile ??
+    "";
+
+  const formattedMobile = mobileValue
+    ? `+91${removeCountryCode(String(mobileValue))}`
+    : "";
+
+  reset({
+    businessName:
+      businessDetails?.businessName ||
+      businessDetails?.BusinessName ||
+      vendorProfile?.businessName ||
+      "",
+
+    ownerName: basicDetails?.name || vendorProfile?.name || "",
+    email: basicDetails?.email || vendorProfile?.email || "",
+    mobile: formattedMobile,
+
+    tagline:
+      businessDetails?.businessTagline ||
+      businessDetails?.tagline ||
+      "",
+
+    description:
+      businessDetails?.description ||
+      businessDetails?.businessDescription ||
+      "",
+
+    address: vendorProfile?.address || "",
+    latitude: vendorProfile?.latitude || "",
+    longitude: vendorProfile?.longitude || "",
+    city: vendorProfile?.city || "",
+    state: vendorProfile?.state || "",
+    pincode: vendorProfile?.pincode || "",
+    landmark: vendorProfile?.landmark || "",
+  });
+
+  // Explicitly update the controlled PhoneInput field
+  setValue("mobile", formattedMobile, {
+    shouldValidate: false,
+    shouldDirty: false,
+  });
+
+}, [vendorProfile, reset, setValue]);
