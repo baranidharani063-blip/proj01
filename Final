@@ -1,11 +1,11 @@
 useEffect(() => {
   if (!vendorProfile) return;
 
-  const basicDetails = vendorProfile.basicDetails || {};
-  const businessDetails = vendorProfile.businessDetails || {};
+  const basicDetails = vendorProfile?.basicDetails || {};
+  const businessDetails = vendorProfile?.businessDetails || {};
 
   const mobileValue =
-    vendorProfile.mobile ?? basicDetails.mobile ?? "";
+    vendorProfile?.mobile ?? basicDetails?.mobile ?? "";
 
   const formattedMobile = mobileValue
     ? `+91${removeCountryCode(String(mobileValue))}`
@@ -13,22 +13,22 @@ useEffect(() => {
 
   reset({
     businessName:
-      businessDetails.businessName || vendorProfile.businessName || "",
-    ownerName: basicDetails.name || vendorProfile.name || "",
-    email: basicDetails.email || vendorProfile.email || "",
+      businessDetails?.businessName || vendorProfile?.businessName || "",
+    ownerName: basicDetails?.name || vendorProfile?.name || "",
+    email: basicDetails?.email || vendorProfile?.email || "",
     mobile: formattedMobile,
     tagline:
-      businessDetails.businessTagline || businessDetails.tagline || "",
+      businessDetails?.businessTagline || businessDetails?.tagline || "",
     description:
-      businessDetails.description ||
-      businessDetails.businessDescription ||
+      businessDetails?.description ||
+      businessDetails?.businessDescription ||
       "",
-    address: vendorProfile.address || "",
-    latitude: vendorProfile.latitude || "",
-    longitude: vendorProfile.longitude || "",
-    city: vendorProfile.city || "",
-    state: vendorProfile.state || "",
-    pincode: vendorProfile.pincode || "",
-    landmark: vendorProfile.landmark || "",
+    address: vendorProfile?.address || "",
+    latitude: vendorProfile?.latitude || "",
+    longitude: vendorProfile?.longitude || "",
+    city: vendorProfile?.city || "",
+    state: vendorProfile?.state || "",
+    pincode: vendorProfile?.pincode || "",
+    landmark: vendorProfile?.landmark || "",
   });
 }, [vendorProfile, reset]);
